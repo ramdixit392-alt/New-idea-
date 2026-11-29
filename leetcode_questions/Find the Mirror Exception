@@ -1,0 +1,22 @@
+class Solution {
+public:
+    int findMirrorException(vector<int>& nums) {
+        unordered_set<int> st;
+        for(int x : nums){
+            st.insert(x);
+        }for(int x : nums){
+            int tmp = x;
+            int rev = 0;
+
+            while(tmp > 0){
+                int digit = tmp%10;
+                rev = rev*10+digit;
+                tmp /= 10;
+            }
+            if(st.find(rev) == st.end()){
+                return x;
+            }
+        }
+        return -1;
+    }
+};
