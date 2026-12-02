@@ -1,0 +1,63 @@
+
+class Solution {
+public:
+    int orangesRotting(vector<vector<int>>& grid) {
+        int n = grid.size();
+        int m = grid[0].size();
+        int fresh = 0;
+
+        queue<pair<int,int>> q;
+
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+
+                if(grid[i][j] == 2)
+                    q.push({i,j});
+
+                if(grid[i][j] == 1)
+                    fresh++;
+            }
+        }
+
+        int time = 0;
+
+        int dr[] = {-1, 1, 0, 0}; //left,right
+        int dc[] = {0, 0, -1, 1};  //up,down
+
+        while(!q.empty() && fresh != 0) {
+
+            int currRotten = q.size();
+
+            while(currRotten > 0) {
+
+                int r = q.front().first;
+                int c = q.front().second;
+                q.pop();
+
+                for(int i = 0; i < 4; i++) {
+
+                    int x = r + dr[i];
+                    int y = c + dc[i];
+
+                    if(x >= 0 && x < n &&
+                       y >= 0 && y < m &&
+                       grid[x][y] == 1) {
+
+                        grid[x][y] = 2;
+                        fresh--;
+                        q.push({x,y});
+                    }
+                }
+
+                currRotten--;
+            }
+
+            time++;
+        }
+
+        if(fresh == 0)
+            return time;
+
+        return -1;
+    }
+};
