@@ -1,0 +1,41 @@
+class Solution {
+public:
+    int minOperations(vector<int>& nums) {
+        map<int,vector<int>>adj;
+
+        int n=nums.size()-1;
+
+        for(int i=0;i<nums.size()/2;i++){
+            if(nums[i]!=nums[n-i]){
+                adj[nums[i]].push_back(nums[n-i]);
+                adj[nums[n-i]].push_back(nums[i]);
+            }
+        }
+
+        unordered_map<int,int>vis;
+
+        int ans=0;
+
+        for(int i=0;i<nums.size();i++){
+            if(vis[nums[i]]==1) continue;
+            queue<int>q1;
+            q1.push(nums[i]);
+            vis[nums[i]]=1;
+            int k=0;
+            while(!q1.empty()){
+                int node=q1.front();
+                q1.pop();
+                k++;
+
+                for(auto a:adj[node]){
+                    if(vis[a]==0){
+                        vis[a]=1;
+                        q1.push(a);
+                    }
+                }
+            }
+            ans+=(k-1);
+        }
+        return ans;
+    }
+};
