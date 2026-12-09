@@ -1,0 +1,43 @@
+
+class Solution {
+public:
+    string decryptMessage(string s) {
+        string str;
+        string t;
+
+        int k=0;
+
+        for(int i=s.size()-1;i>=0;i--){
+            if(s[i]==' '){
+                t+=str;
+                t+=' ';
+                str.clear();
+                continue;
+            }
+
+            string ss;
+
+            while(i>=0 && s[i]>='0' && s[i]<='9'){
+                ss+=s[i];
+                i--;
+            }
+
+            if(ss.size()>0){
+                reverse(ss.begin(),ss.end());
+                k=stoll(ss);
+            }
+
+            if(i<0) break;
+
+            if(s[i]=='#') continue;
+
+            char ans = 'a' + (s[i]-'a'-k%26+26)%26;
+            str+=ans;
+        }
+
+        t+=str;
+        reverse(t.begin(),t.end());
+
+        return t;
+    }
+};
