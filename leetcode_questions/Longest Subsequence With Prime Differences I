@@ -1,0 +1,52 @@
+vector<int> sieve(int n) {
+    vector<int> prime(n + 1, 1);
+
+    prime[0] = 0;
+    prime[1] = 0;
+
+    for(int i = 2; i * i <= n; i++) {
+        if(prime[i]) {
+            for(int j = i * i; j <= n; j += i) {
+                prime[j] = 0;
+            }
+        }
+    }
+
+    return prime;
+}
+vector<int>v1;
+
+int dp[1001][1001];
+
+int fun(int i,vector<int>&nums,int p){
+    if(i>=nums.size()) return 0;
+
+    int m=0;
+
+    if(dp[i][p+1]!=-1) return dp[i][p+1];
+
+    if(p==-1){
+        int a=1+fun(i+1,nums,i);
+        int b=fun(i+1,nums,p);
+        m=max(m,a);
+        m=max(m,b);
+    }else{
+        if(v1[abs(i-p)]==1){
+            int a=1+fun(i+1,nums,i);
+            m=max(m,a);
+        }
+        int b=fun(i+1,nums,p);
+        m=max(m,b);
+    }
+    return dp[i][p+1]=m;
+}
+
+class Solution {
+public:
+    int longestGoodSubsequence(vector<int>& nums) {
+        int mm=*max_element(nums.begin(),nums.end());
+        v1=sieve(mm+100);
+        memset(dp,-1,sizeof(dp));
+        return fun(0,nums,-1);
+    }
+};
