@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int calculateScore(string word, string chars, vector<int>& limits) {
+        map<char,int>m1;
+        for(auto a:word) m1[a]++;
+
+        int ans=0;
+
+        for(int i=0;i<chars.size();i++){
+            ans+=min(limits[i],m1[chars[i]]);
+        }
+
+        return ans;
+    }
+};
