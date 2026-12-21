@@ -1,0 +1,42 @@
+int mod=1e9+7;
+
+int fun(int i,vector<int>&nums,int p,vector<vector<int>>&dp){
+    if(i>=nums.size()) return 1;
+
+    if(dp[i][p]!=-1) return dp[i][p];
+
+    int ans=0;
+
+    if(p+1<=nums[i]){
+        int a=fun(i+1,nums,p+1,dp);
+        ans=(ans+a)%mod;
+    }
+    if(p-1>=1 && p-1<=nums[i]){
+        int a=fun(i+1,nums,p-1,dp);
+        ans=(ans+a)%mod;
+    }
+
+    if(p<=nums[i]){
+        int a=fun(i+1,nums,p,dp);
+        ans=(ans+a)%mod;
+    }
+
+    return dp[i][p]=ans;
+}
+
+class Solution {
+public:
+
+    int countGoodArrays(vector<int>& nums) {
+        int n=nums.size();
+        vector<vector<int>> dp(n,vector<int>(101,-1));
+
+        int ans=0;
+
+        for(int i=1;i<=nums[0];i++){
+            ans=(ans+fun(1,nums,i,dp))%mod;
+        }
+
+        return ans;
+    }
+};
