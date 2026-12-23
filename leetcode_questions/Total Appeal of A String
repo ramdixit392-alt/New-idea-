@@ -1,0 +1,20 @@
+class Solution {
+public:
+    long long appealSum(string s) {
+        map<char,int>m1;
+        long long ans=0;
+        long long p=0;
+
+        for(int i=0;i<s.size();i++){
+            int cur=s[i];
+            int l=-1;
+            if(m1.find(cur)!=m1.end()){
+               l=m1[cur];
+            }
+            p+=i-l;
+            ans+=p;
+            m1[cur]=i;
+        }
+       return ans;
+    }
+};
