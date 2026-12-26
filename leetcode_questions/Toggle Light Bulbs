@@ -1,0 +1,18 @@
+class Solution {
+public:
+    vector<int> toggleLightBulbs(vector<int>& bulbs) {
+        vector<int>v1(101,0);
+
+        vector<int>ans;
+
+        for(auto a:bulbs){
+            v1[a] =  !v1[a];
+        }
+
+        for(int i=1;i<=100;i++){
+            if(v1[i]==1) ans.push_back(i);
+        }
+
+        return ans;
+    }
+};
