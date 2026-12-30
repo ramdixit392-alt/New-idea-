@@ -1,0 +1,31 @@
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        map<string,int>m1,m2;
+        int i;
+        for(i=0;i<size(arr);i++){
+            m1[arr[i]]++;
+        }
+
+        for(auto a:m1){
+            if(a.second==1){
+                m2[a.first]++;
+                cout<<a.first;
+            }
+        }
+        
+        int l=0;
+
+        for(auto a:arr){
+
+            
+            if(m2.find(a)!=m2.end()){
+                l++;
+                if(l==k)
+                return a;
+            }
+        }
+
+        return "";
+    }
+};
